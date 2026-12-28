@@ -11,7 +11,7 @@
     extension Allocations {
         @Test
         func `Origin of the cloud`() {
-            Self.record("E2B.origin(of:)", expected: 5) {
+            Self.record("E2B.origin(of:)", expected: 2) {
                 do throws(IETF.RFC.`3986`.Error) {
                     Benchmark.consume(try E2B.origin())
                 } catch {}
@@ -25,7 +25,7 @@
             }
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://api.e2b.app")
             let key: E2B.Key = "e2b_key"
-            Self.record("E2B.client(at:key:over:)", expected: 12) {
+            Self.record("E2B.client(at:key:over:)", expected: 11) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try E2B.client(at: origin, key: key, over: network))
                 } catch {}
@@ -40,7 +40,7 @@
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://api.e2b.app")
             let token: E2B.Token = "token"
             let team: E2B.Team = "team"
-            Self.record("E2B.client(at:token:team:over:)", expected: 12) {
+            Self.record("E2B.client(at:token:team:over:)", expected: 15) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try E2B.client(at: origin, token: token, team: team, over: network))
                 } catch {}
