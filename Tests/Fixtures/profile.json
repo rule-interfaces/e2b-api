@@ -1,0 +1,90 @@
+{
+  "namespace": "E2B",
+  "also": [
+    "Tests/Fixtures/volumecontent.yaml"
+  ],
+  "renames": {
+    "Tests/Fixtures/volumecontent.yaml": {
+      "Error": "VolumeError"
+    }
+  },
+  "operations": {
+    "POST /sandboxes/{sandboxID}/refreshes": "refresh",
+    "POST /v2/templates/{templateID}/builds/{buildID}": "start"
+  },
+  "steps": {
+    "/teams/{teamID}": "team",
+    "/unstable/teams/{teamID}": "team",
+    "/sandboxes/{sandboxID}": "sandbox",
+    "/v2/sandboxes/{sandboxID}": "sandbox",
+    "/unstable/sandboxes/{sandboxID}": "sandbox",
+    "/templates/{templateID}": "template",
+    "/templates/{templateID}/files/{hash}": "file",
+    "/unstable/builds/{buildID}": "build",
+    "/v2/templates/{templateID}": "template",
+    "/v2/templates/{templateID}/builds/{buildID}": "build",
+    "/templates/{templateID}/builds/{buildID}": "build",
+    "/templates/{templateID}/tags/{tag}": "tag",
+    "/templates/aliases/{alias}": "alias",
+    "/nodes/{nodeID}": "node",
+    "/admin/teams/{teamID}": "team",
+    "/admin/sandboxes/{sandboxID}": "sandbox",
+    "/unstable/admin/sandboxes/{sandboxID}": "sandbox",
+    "/admin/teams/{teamID}/api-keys/{apiKeyID}": "apiKey",
+    "/unstable/management/clusters/{clusterID}": "cluster",
+    "/unstable/management/projects/{projectID}": "project",
+    "/unstable/management/projects/{projectID}/members/{userID}": "member",
+    "/unstable/admin/teams/{teamID}": "team",
+    "/unstable/admin/clusters/{clusterID}": "cluster",
+    "/unstable/admin/templates/aliases/{aliasID}": "alias",
+    "/unstable/admin/templates/defaults/{templateID}": "template",
+    "/api-keys/{apiKeyID}": "apiKey",
+    "/volumes/{volumeID}": "volume",
+    "/secrets/{secretID}": "secret",
+    "/clusters/{clusterID}": "cluster",
+    "/clusters/{clusterID}/rigs/{rigID}": "rig",
+    "/clusters/{clusterID}/rigs/instances/{instanceID}": "instance",
+    "/events/sandboxes/{sandboxID}": "sandbox",
+    "/events/webhooks/{webhookID}": "webhook",
+    "/volumecontent/{volumeID}": "volumecontent"
+  },
+  "corrections": {
+    "paths": {
+      "/unstable/templates/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/unstable/builds": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/unstable/admin/sandboxes/{sandboxID}/builds": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/unstable/admin/clusters/{clusterID}/teams": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/templates/{templateID}/tags/groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/templates/{templateID}/tags/{tag}/assignments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/events/webhooks/{webhookID}/deliveries": {
+        "get": {
+          "x-lists": true
+        }
+      }
+    }
+  }
+}
