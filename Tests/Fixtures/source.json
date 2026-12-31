@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/e2b-dev/E2B/main/spec/openapi.yml",
+    "file": "Tests/Fixtures/openapi.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/e2b-dev/E2B/main/spec/openapi-volumecontent.yml",
+    "file": "Tests/Fixtures/volumecontent.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/e2b-dev/E2B/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
