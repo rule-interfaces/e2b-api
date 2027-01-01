@@ -12,10 +12,12 @@ extension E2B.Path {
 }
 
 extension E2B.Path.Sandboxes {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(metadata: String? = nil) async throws(E2B.Failure) -> [E2B.ListedSandbox] {
         try await self.contract.sandboxes.list(E2BContracts.API.Sandboxes.Request.ListQuery(metadata: metadata))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         templateId: String,
         timeout: Int32? = nil,

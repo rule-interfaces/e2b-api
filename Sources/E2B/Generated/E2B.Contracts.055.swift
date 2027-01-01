@@ -98,7 +98,7 @@ extension E2BContracts.API.V2.Templates {
 }
 
 extension E2BContracts.API.V2.Templates.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xNextToken: String?
 
         public init(xNextToken: String? = nil) {

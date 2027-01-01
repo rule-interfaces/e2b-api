@@ -109,7 +109,7 @@ extension E2BContracts.API.V2.Sandboxes.Request {
 }
 
 extension E2BContracts.API.V2.Sandboxes.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -206,7 +206,7 @@ extension E2BContracts.API.V2.Sandboxes {
 }
 
 extension E2BContracts.API.V2.Sandboxes.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xNextToken: String?
         public var xTotalRunning: Int32?
 

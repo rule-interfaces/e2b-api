@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension E2B {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WebhookDeliveriesListPayload: Hashable, Sendable, JSON.Coded {
         public var data: [E2B.WebhookDeliveryGroup]
         @Named("nextCursor")

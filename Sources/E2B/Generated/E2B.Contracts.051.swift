@@ -281,7 +281,7 @@ extension E2BContracts.API.Sandboxes.Request {
 }
 
 extension E2BContracts.API.Sandboxes.Request {
-    public struct ForkHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ForkHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -339,7 +339,7 @@ extension E2BContracts.API.Sandboxes.Request {
 }
 
 extension E2BContracts.API.Sandboxes.Request {
-    public struct SnapshotsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SnapshotsHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

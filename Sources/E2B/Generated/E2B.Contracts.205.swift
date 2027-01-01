@@ -12,6 +12,7 @@ extension E2B.Path.Sandbox {
 }
 
 extension E2B.Path.Sandbox.Logs {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get(start: Int64? = nil, limit: Int32? = nil) async throws(E2B.Failure) -> E2B.SandboxLogs {
         try await self.contract.sandboxes.logs.get(sandboxId: self.sandboxId, E2BContracts.API.Sandboxes.Logs.Request.GetQuery(start: start, limit: limit))
     }

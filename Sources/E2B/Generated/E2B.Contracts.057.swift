@@ -66,7 +66,7 @@ extension E2BContracts.API.Snapshots {
 }
 
 extension E2BContracts.API.Snapshots.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xNextToken: String?
 
         public init(xNextToken: String? = nil) {

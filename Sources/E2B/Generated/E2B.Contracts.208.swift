@@ -18,6 +18,7 @@ extension E2B.Path.Template {
         try await self.contract.templates.get(templateId: self.templateId, E2BContracts.API.Templates.Request.GetQuery(nextToken: nextToken, limit: limit)).body
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func update(public: Bool? = nil) async throws(E2B.Failure) {
         try await self.contract.templates.update(templateId: self.templateId, E2BContracts.API.Templates.Request.Update(public: `public`))
     }

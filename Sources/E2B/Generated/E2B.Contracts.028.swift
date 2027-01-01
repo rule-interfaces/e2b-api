@@ -68,7 +68,7 @@ extension E2BContracts.API.Unstable.Admin.Templates.Defaults.Request {
 }
 
 extension E2BContracts.API.Unstable.Admin.Templates.Defaults.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var description: String?
 

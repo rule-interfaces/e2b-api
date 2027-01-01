@@ -35,7 +35,7 @@ extension E2BContracts.API.Sandboxes.PausedRetention {
 }
 
 extension E2BContracts.API.Sandboxes.PausedRetention.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         @Named("pausedRetentionSeconds")
         public var pausedRetentionSeconds: Int64?

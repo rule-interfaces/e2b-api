@@ -4,6 +4,7 @@ import Form_IETF_RFC_3339
 public import HTTP
 public import HTTP_Router_Reply
 public import IETF_RFC_3339
+public import JSON
 
 extension E2B.Path.V2 {
     public struct Sandboxes: Sendable {
@@ -30,8 +31,44 @@ extension E2B.Path.V2.Sandboxes {
         ).body
     }
 
-    public func create(_ headers: E2BContracts.API.V2.Sandboxes.Request.CreateHeaders, _ request: E2BContracts.API.V2.Sandboxes.Request.Create) async throws(E2B.Failure) -> E2B.Sandbox {
-        try await self.contract.v2.sandboxes.create(headers, request)
+    public func create(
+        templateId: String,
+        timeout: Int32? = nil,
+        cpuCount: Int32? = nil,
+        memoryMb: Int32? = nil,
+        autoPause: Bool? = nil,
+        autoPauseMemory: Bool? = nil,
+        autoResume: E2B.SandboxAutoResumeConfig? = nil,
+        pausedRetentionSeconds: Int64? = nil,
+        allowInternetAccess: Bool? = nil,
+        network: E2B.SandboxNetworkConfig? = nil,
+        metadata: JSON? = nil,
+        envVars: JSON? = nil,
+        mcp: JSON? = nil,
+        iam: E2B.SandboxIam? = nil,
+        volumeMounts: [E2B.SandboxVolumeMount]? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(E2B.Failure) -> E2B.Sandbox {
+        try await self.contract.v2.sandboxes.create(
+            E2BContracts.API.V2.Sandboxes.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            E2BContracts.API.V2.Sandboxes.Request.Create(
+                templateId: templateId,
+                timeout: timeout,
+                cpuCount: cpuCount,
+                memoryMb: memoryMb,
+                autoPause: autoPause,
+                autoPauseMemory: autoPauseMemory,
+                autoResume: autoResume,
+                pausedRetentionSeconds: pausedRetentionSeconds,
+                allowInternetAccess: allowInternetAccess,
+                network: network,
+                metadata: metadata,
+                envVars: envVars,
+                mcp: mcp,
+                iam: iam,
+                volumeMounts: volumeMounts
+            )
+        )
     }
 
     public func listReply(

@@ -125,7 +125,7 @@ extension E2BContracts.API.Templates {
 }
 
 extension E2BContracts.API.Templates.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xNextToken: String?
 
         public init(xNextToken: String? = nil) {

@@ -16,11 +16,12 @@ extension E2B.Path.VolumecontentStep.Path {
         try await self.contract.volumecontent.path.get(volumeId: self.volumeId, E2BContracts.API.Volumecontent.Path.Request.GetQuery(path: path))
     }
 
-    public func update(
-        _ query: E2BContracts.API.Volumecontent.Path.Request.UpdateQuery,
-        _ request: E2BContracts.API.Volumecontent.Path.Request.Update
-    ) async throws(E2B.Failure) -> E2B.VolumeEntryStat {
-        try await self.contract.volumecontent.path.update(volumeId: self.volumeId, query, request)
+    public func update(path: String, uid: UInt32? = nil, gid: UInt32? = nil, mode: UInt32? = nil) async throws(E2B.Failure) -> E2B.VolumeEntryStat {
+        try await self.contract.volumecontent.path.update(
+            volumeId: self.volumeId,
+            E2BContracts.API.Volumecontent.Path.Request.UpdateQuery(path: path),
+            E2BContracts.API.Volumecontent.Path.Request.Update(uid: uid, gid: gid, mode: mode)
+        )
     }
 
     public func delete(path: String) async throws(E2B.Failure) {

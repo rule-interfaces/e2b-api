@@ -6,7 +6,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension E2B {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AdminTemplateAlias: Hashable, Sendable, JSON.Coded {
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         @Named("templateID")

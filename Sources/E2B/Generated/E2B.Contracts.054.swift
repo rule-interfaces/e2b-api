@@ -46,7 +46,7 @@ extension E2BContracts.API.V2.Templates.Builds {
 }
 
 extension E2BContracts.API.V2.Templates.Builds.Request {
-    public struct StartHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct StartHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

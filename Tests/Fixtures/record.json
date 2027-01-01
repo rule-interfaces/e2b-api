@@ -264,6 +264,12 @@
       "filesystem": "filesystem",
       "memory": "memory"
     },
+    "E2B.AdminSandboxOverview.LatestBuild.StatusGroup": {
+      "failed": "failed",
+      "in_progress": "inProgress",
+      "pending": "pending",
+      "ready": "ready"
+    },
     "E2B.BuildInfo.Status": {
       "building": "building",
       "failed": "failed",
@@ -535,6 +541,7 @@
     "E2B.AdminSandboxOverview.LastPause.AutoPauseKind",
     "E2B.AdminSandboxOverview.LastPause.Kind",
     "E2B.AdminSandboxOverview.LatestBuild",
+    "E2B.AdminSandboxOverview.LatestBuild.StatusGroup",
     "E2B.AdminTemplateAliasResolution.Naked",
     "E2B.AdminTemplateAliasResolution.Namespaced",
     "E2B.BuildInfo.Status",

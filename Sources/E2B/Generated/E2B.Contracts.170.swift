@@ -11,5 +11,6 @@ extension E2B.Path {
 }
 
 extension E2B.Path.Templates {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(teamId: String? = nil) async throws(E2B.Failure) -> [E2B.Template] { try await self.contract.templates.list(E2BContracts.API.Templates.Request.ListQuery(teamId: teamId)) }
 }

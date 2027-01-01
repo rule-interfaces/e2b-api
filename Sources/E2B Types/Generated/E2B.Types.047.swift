@@ -92,7 +92,7 @@ extension E2B.TemplateV2.BuildStatus {
 }
 
 extension E2B.TemplateV2 {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CreatedBy: Hashable, Sendable, JSON.Coded {
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var email: String?

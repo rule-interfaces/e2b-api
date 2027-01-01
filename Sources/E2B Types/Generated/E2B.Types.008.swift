@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension E2B {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct BuildsListResponse: Hashable, Sendable, JSON.Coded {
         public var data: [E2B.ListedBuild]
         @Named("nextCursor")

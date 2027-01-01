@@ -13,7 +13,29 @@ extension E2B.Path.V2.Template {
 }
 
 extension E2B.Path.V2.Template.Build {
-    public func start(_ headers: E2BContracts.API.V2.Templates.Builds.Request.StartHeaders, _ request: E2BContracts.API.V2.Templates.Builds.Request.Start) async throws(E2B.Failure) {
-        try await self.contract.v2.templates.builds.start(templateId: self.templateId, buildId: self.buildId, headers, request)
+    public func start(
+        fromImage: String? = nil,
+        fromTemplate: String? = nil,
+        fromImageRegistry: E2B.FromImageRegistry? = nil,
+        force: Bool? = nil,
+        steps: [E2B.TemplateStep]? = nil,
+        startCmd: String? = nil,
+        readyCmd: String? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(E2B.Failure) {
+        try await self.contract.v2.templates.builds.start(
+            templateId: self.templateId,
+            buildId: self.buildId,
+            E2BContracts.API.V2.Templates.Builds.Request.StartHeaders(idempotencyKey: idempotencyKey),
+            E2BContracts.API.V2.Templates.Builds.Request.Start(
+                fromImage: fromImage,
+                fromTemplate: fromTemplate,
+                fromImageRegistry: fromImageRegistry,
+                force: force,
+                steps: steps,
+                startCmd: startCmd,
+                readyCmd: readyCmd
+            )
+        )
     }
 }

@@ -22,6 +22,7 @@ extension E2B.Path.Sandbox {
         try await self.contract.sandboxes.pause(sandboxId: self.sandboxId, E2BContracts.API.Sandboxes.Request.Pause(memory: memory, requireHealthyGuest: requireHealthyGuest))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func resume(timeout: Int32? = nil, cpuCount: Int32? = nil, memoryMb: Int32? = nil, autoPause: Bool? = nil, memory: Bool? = nil) async throws(E2B.Failure) -> E2B.Sandbox {
         try await self.contract.sandboxes.resume(
             sandboxId: self.sandboxId,
@@ -29,10 +30,15 @@ extension E2B.Path.Sandbox {
         )
     }
 
-    public func fork(_ headers: E2BContracts.API.Sandboxes.Request.ForkHeaders, _ request: E2BContracts.API.Sandboxes.Request.Fork) async throws(E2B.Failure) -> [E2B.SandboxForkResult] {
-        try await self.contract.sandboxes.fork(sandboxId: self.sandboxId, headers, request)
+    public func fork(timeout: Int32? = nil, count: Int32? = nil, idempotencyKey: String? = nil) async throws(E2B.Failure) -> [E2B.SandboxForkResult] {
+        try await self.contract.sandboxes.fork(
+            sandboxId: self.sandboxId,
+            E2BContracts.API.Sandboxes.Request.ForkHeaders(idempotencyKey: idempotencyKey),
+            E2BContracts.API.Sandboxes.Request.Fork(timeout: timeout, count: count)
+        )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func connect(timeout: Int32, memory: Bool? = nil) async throws(E2B.Failure) -> E2B.Sandbox {
         try await self.contract.sandboxes.connect(sandboxId: self.sandboxId, E2BContracts.API.Sandboxes.Request.Connect(timeout: timeout, memory: memory)).body
     }
@@ -45,10 +51,15 @@ extension E2B.Path.Sandbox {
         try await self.contract.sandboxes.refresh(sandboxId: self.sandboxId, E2BContracts.API.Sandboxes.Request.Refresh(duration: duration))
     }
 
-    public func snapshots(_ headers: E2BContracts.API.Sandboxes.Request.SnapshotsHeaders, _ request: E2BContracts.API.Sandboxes.Request.Snapshots) async throws(E2B.Failure) -> E2B.SnapshotInfo {
-        try await self.contract.sandboxes.snapshots(sandboxId: self.sandboxId, headers, request)
+    public func snapshots(name: String? = nil, memory: Bool? = nil, idempotencyKey: String? = nil) async throws(E2B.Failure) -> E2B.SnapshotInfo {
+        try await self.contract.sandboxes.snapshots(
+            sandboxId: self.sandboxId,
+            E2BContracts.API.Sandboxes.Request.SnapshotsHeaders(idempotencyKey: idempotencyKey),
+            E2BContracts.API.Sandboxes.Request.Snapshots(name: name, memory: memory)
+        )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func connectReply(timeout: Int32, memory: Bool? = nil) async throws(E2B.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, E2B.Sandbox> {
         try await self.contract.sandboxes.connect(sandboxId: self.sandboxId, E2BContracts.API.Sandboxes.Request.Connect(timeout: timeout, memory: memory))
     }

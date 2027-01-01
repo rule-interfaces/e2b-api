@@ -39,7 +39,7 @@ extension E2B {
 }
 
 extension E2B.TeamAPIKey {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CreatedBy: Hashable, Sendable, JSON.Coded {
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var email: String?

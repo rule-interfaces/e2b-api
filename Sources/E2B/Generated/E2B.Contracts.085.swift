@@ -101,7 +101,7 @@ extension E2BContracts.API.Secrets.Request {
 }
 
 extension E2BContracts.API.Secrets.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -158,7 +158,7 @@ extension E2BContracts.API.Secrets {
 }
 
 extension E2BContracts.API.Secrets.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xNextToken: String?
 
         public init(xNextToken: String? = nil) {

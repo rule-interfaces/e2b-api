@@ -8,7 +8,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension E2B {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AdminTemplateLookup: Hashable, Sendable, JSON.Coded {
         @Named("templateID")
         public var templateId: String

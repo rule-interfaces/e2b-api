@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension E2B {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct TemplateTagGroupsResponse: Hashable, Sendable, JSON.Coded {
         public var tags: [E2B.TemplateTagGroup]
         @Named("nextCursor")
