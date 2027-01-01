@@ -40,13 +40,11 @@ extension E2B.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
         do throws(JSON.Error) {
-            try E2B.Failure.Explanation.coder.serialize(E2B.Failure.Explanation(name: code, message: reason), into: &text)
+            buffer.content = try E2B.Failure.Explanation.coder.serialize(E2B.Failure.Explanation(name: code, message: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
     }
 }
 
