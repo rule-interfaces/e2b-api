@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "E2B Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing. The content of a volume takes that volume's own token: make its client with `E2B.client(at:token:over:)`.
+
 ## Products
 
 - `E2B` (library)
@@ -1167,5 +1171,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/openapi.yaml` and `volumecontent.yaml` are E2B's own descriptions, 122 and 7 operations, copied unchanged from [e2b-dev/E2B](https://github.com/e2b-dev/E2B/tree/3b5bddd7d9c47439c782a8e32d32eaf6b977c5d4/spec). They keep their own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`, Copyright 2023 FoundryLabs, Inc.; the licences of this package cover only what we add. This package is independent of E2B, which neither makes nor endorses it.
-
-`swift run --traits Generator "E2B Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing. The content of a volume takes that volume's own token: make its client with `E2B.client(at:token:over:)`.
