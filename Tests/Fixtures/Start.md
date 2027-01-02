@@ -1,0 +1,1 @@
+`swift run --traits Generator "E2B Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing. The content of a volume takes that volume's own token: make its client with `E2B.client(at:token:over:)`.
